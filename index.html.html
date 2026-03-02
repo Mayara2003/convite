@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S_01: Fabio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fcfcfc;
+            --accent: #0a0a0a;
+            --border: #e5e5e5;
+            --text-muted: #888888;
+            --soft-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--accent);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Efeito de papel sutil */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("https://www.transparenttextures.com/patterns/white-paperboard.png");
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Botão Minimalista Moderno */
+        .btn-luxe {
+            position: relative;
+            padding: 1.25rem 4.5rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            border: 1px solid var(--accent);
+            background: transparent;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        .btn-luxe:hover {
+            background: var(--accent);
+            color: var(--bg);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        #no-btn {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-top: 3.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        #no-btn:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Container de Conteúdo */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 1100px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .active-reveal {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .label-top {
+            font-size: 0.55rem;
+            letter-spacing: 0.4em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .countdown-val {
+            font-size: 3rem;
+            font-weight: 200;
+            letter-spacing: -0.05em;
+            line-height: 1;
+        }
+
+        .card-white {
+            background: white;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--soft-shadow);
+        }
+
+        #toast {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: #fff;
+            background: #000;
+            padding: 12px 24px;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast">Amor, o não, não é uma opção hoje, siga o roteiro haha. ;)</div>
+
+    <!-- TELA 1 -->
+    <div id="screen-1" class="text-center transition-all duration-1000">
+        <span class="label-top mb-10">13 de Março, 2026</span>
+        <h1 class="serif text-6xl md:text-8xl italic font-light mb-24 tracking-tighter text-[#1a1a1a]">Amor, topa <br> uma surpresa?</h1>
+        
+        <div class="flex flex-col items-center">
+            <button onclick="handleAccept()" class="btn-luxe">Confirmar Presença</button>
+            <div id="no-btn" onmouseover="dodgeNo()" onclick="dodgeNo()">Prefiro não saber</div>
+        </div>
+    </div>
+
+    <!-- TELA 2 -->
+    <div id="screen-2" class="hidden grid-container px-8">
+        
+        <!-- Header -->
+        <div class="col-span-12 mb-12 border-b border-gray-100 pb-10 flex justify-between items-end">
+            <div>
+                <span class="label-top">Convidado</span>
+                <span class="text-sm uppercase tracking-[0.3em] font-medium">Fábio</span>
+            </div>
+            <div class="text-right">
+                <span class="label-top">Experiência</span>
+                <span class="serif italic text-2xl">Encontro Particular</span>
+            </div>
+        </div>
+
+        <!-- Mensagem Principal -->
+        <div class="col-span-12 md:col-span-7">
+            <h2 class="serif text-4xl md:text-6xl italic leading-tight mb-12 text-[#1a1a1a]">
+                Deixe o mistério <br> guiar o caminho.
+            </h2>
+            <div class="space-y-8 text-zinc-500 font-light leading-relaxed max-w-lg text-base">
+                <p>
+                    Fábio, alguns momentos não precisam de explicação, apenas de entrega. Deixe as horas passarem e o mistério guiar o caminho. Mal posso esperar para esse momento.
+                </p>
+                <p class="text-[#0a0a0a] font-normal italic">
+                    Não quero perguntas, só saiba que sua noite será cheia de momentos gostosos, e eu estarei mais gostosa ainda, haha.
+                </p>
+            </div>
+        </div>
+
+        <!-- Coluna de Info -->
+        <div class="col-span-12 md:col-span-5 flex flex-col justify-between">
+            <div class="card-white space-y-10">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <span class="label-top">Data</span>
+                        <span class="text-sm tracking-widest uppercase font-medium">13.03.2026</span>
+                    </div>
+                    <div>
+                        <span class="label-top">Check-in</span>
+                        <span class="text-sm tracking-widest uppercase font-medium">20:30h</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="label-top">Dress Code</span>
+                    <span class="text-sm tracking-widest uppercase italic text-gray-700">Sport Chic</span>
+                </div>
+
+                <div class="pt-4 border-t border-gray-50">
+                    <span class="label-top text-red-800">Lembrete</span>
+                    <p class="text-xs tracking-wider text-gray-500 uppercase leading-relaxed">
+                        Esteja pronto às 19:00h. <br> O resto é por minha conta.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Minimalista -->
+        <div class="col-span-12 mt-12 grid grid-cols-4 border-t border-gray-100 pt-16 text-center">
+            <div class="flex flex-col">
+                <span id="days" class="countdown-val text-[#1a1a1a]">00</span>
+                <span class="label-top mt-4">Dias</span>
+            </div>
+            <div class="flex flex-col">
+                <span id="hours" class="countdown-val text-[#1a1a1a]">00</span>
+                <span class="label-top mt-4">Horas</span>
+            </div>
+            <div class="flex flex-col">
+                <span id="minutes" class="countdown-val text-[#1a1a1a]">00</span>
+                <span class="label-top mt-4">Minutos</span>
+            </div>
+            <div class="flex flex-col">
+                <span id="seconds" class="countdown-val text-[#1a1a1a]">00</span>
+                <span class="label-top mt-4">Segundos</span>
+            </div>
+        </div>
+        
+        <div class="col-span-12 text-center mt-24 pb-12">
+            <span class="label-top opacity-40 italic tracking-[0.8em]">Feito com amor para o Fábio</span>
+        </div>
+    </div>
+
+    <script>
+        function dodgeNo() {
+            const btn = document.getElementById('no-btn');
+            const toast = document.getElementById('toast');
+            
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 50);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.zIndex = '1000';
+
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+
+        function handleAccept() {
+            const s1 = document.getElementById('screen-1');
+            const s2 = document.getElementById('screen-2');
+            
+            s1.style.opacity = '0';
+            s1.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                s1.style.display = 'none';
+                s2.classList.remove('hidden');
+                setTimeout(() => {
+                    s2.classList.add('active-reveal');
+                }, 50);
+                startTimer();
+            }, 1000);
+        }
+
+        function startTimer() {
+            const target = new Date("March 13, 2026 20:30:00").getTime();
+
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = target - now;
+
+                if (diff < 0) return;
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = d.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
